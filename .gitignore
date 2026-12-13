@@ -1,0 +1,9 @@
+build/
+target/
+data/
+*.db
+*.class
+.idea/
+*.iml
+.vscode/
+out/
