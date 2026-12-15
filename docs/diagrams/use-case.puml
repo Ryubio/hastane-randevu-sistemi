@@ -1,0 +1,82 @@
+@startuml use-case
+left to right direction
+skinparam packageStyle rectangle
+actor Hasta
+actor Doktor
+actor Personel
+
+rectangle "Hastane Randevu Yönetim Sistemi" {
+  usecase "Giriş yap / Çıkış" as UC0
+  usecase "Profil ve iletişim\nbilgisi güncelle" as UC1
+  usecase "Şifre değiştir" as UC2
+  usecase "Bildirimleri görüntüle" as UC3
+
+  usecase "Kayıt ol" as UH1
+  usecase "Doktor ara\n(ad/soyad/branş)" as UH2
+  usecase "Randevu al" as UH3
+  usecase "Uygun saatleri görüntüle" as UH3a
+  usecase "Aktif randevuları ve\ndetayı görüntüle" as UH4
+  usecase "Randevu iptal et" as UH5
+  usecase "Randevu saatini güncelle" as UH6
+  usecase "Geçmiş randevuları görüntüle" as UH7
+
+  usecase "Günlük/haftalık takvim" as UD1
+  usecase "Randevu durumu güncelle\n(Geldi/Gelmedi/Tamamlandı)" as UD2
+  usecase "Muayene notu gir" as UD3
+  usecase "Branş/poliklinik/çalışma\nsaatlerini görüntüle" as UD4
+  usecase "Çalışma saatlerini belirle" as UD5
+
+  usecase "Hasta CRUD ve arama" as UP1
+  usecase "Doktor CRUD ve arama" as UP2
+  usecase "Branş/poliklinik tanımla" as UP3
+  usecase "Randevuları filtrele\n(tarih/doktor/hasta/durum)" as UP5
+  usecase "Hasta adına randevu oluştur" as UP6
+  usecase "Çalışma saatleri ve\nyoğunluk raporu" as UP7
+  usecase "Sistem ayarları" as UP8
+  usecase "Sistem kayıtları" as UP9
+}
+
+Hasta --> UC0
+Hasta --> UC1
+Hasta --> UC2
+Hasta --> UC3
+Hasta --> UH1
+Hasta --> UH2
+Hasta --> UH3
+Hasta --> UH4
+Hasta --> UH5
+Hasta --> UH6
+Hasta --> UH7
+
+Doktor --> UC0
+Doktor --> UC1
+Doktor --> UC2
+Doktor --> UC3
+Doktor --> UD1
+Doktor --> UD2
+Doktor --> UD3
+Doktor --> UD4
+Doktor --> UD5
+Doktor --> UH5
+
+Personel --> UC0
+Personel --> UC1
+Personel --> UC2
+Personel --> UP1
+Personel --> UP2
+Personel --> UP3
+Personel --> UD5
+Personel --> UP5
+Personel --> UP6
+Personel --> UP7
+Personel --> UP8
+Personel --> UP9
+Personel --> UH5
+Personel --> UH6
+Personel --> UD2
+
+UH3 ..> UH3a : <<include>>
+UH6 ..> UH3a : <<include>>
+UP6 ..> UH3 : <<include>>
+UD3 ..> UD2 : <<extend>>
+@enduml

@@ -1,0 +1,35 @@
+@startuml sequence-randevu-alma
+actor Hasta
+participant BookAppointmentPanel as UI
+participant ScheduleService as SS
+participant SlotDurationStrategy as ST
+participant AppointmentService as AS
+participant SessionManager as SM
+participant AppointmentRepository as AR
+participant AppointmentEventPublisher as EP
+participant NotificationObserver as NO
+participant AuditLogObserver as AO
+
+Hasta -> UI : branş, doktor, tarih seçer
+UI -> SS : availableSlots(doctorId, date, null)
+SS -> ST : durationMinutes(doctor, branch)
+ST --> SS : dakika
+SS -> AR : findActiveByDoctorAndDate()
+AR --> SS : dolu randevular
+SS --> UI : List<TimeSlot>
+Hasta -> UI : saat seçer, "Randevu Al"
+UI -> AS : book(patientId, doctorId, date, start)
+AS -> SM : requireRole(PATIENT, STAFF)
+SM --> AS : Patient
+group DatabaseManager.inTransaction
+  AS -> AS : validateSlot()
+  AS -> AR : doctorHasConflict() / patientHasConflict()
+  AR --> AS : false
+  AS -> AR : save(appointment)
+end
+AS -> EP : publish(CREATED)
+EP -> NO : onAppointmentEvent()
+EP -> AO : onAppointmentEvent()
+AS --> UI : Appointment
+UI --> Hasta : onay mesajı
+@enduml
