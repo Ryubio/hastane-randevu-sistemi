@@ -13,7 +13,7 @@ saklanır.
 | Ad Soyad | Öğrenci No | GitHub |
 |---|---|---|
 | Hikmet Buğra Uzun | 1240505066 | [@Ryubio](https://github.com/Ryubio) |
-| Çağan Bozkurt | 1240505062 | — |
+| Çağan Bozkurt | 1240505062 | [@caganbozkrt](https://github.com/caganbozkrt) |
 | Emre Düzcan | 1210505808 | [@Lykablyat](https://github.com/Lykablyat) |
 
 ---
